@@ -67,15 +67,6 @@
                         android:textStyle="italic" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/textView6"
-                    android:layout_width="match_parent"
-                    android:layout_height="43dp"
-                    android:layout_marginLeft="10dp"
-                    android:text="Create a new task to your list"
-                    android:textAlignment="center"
-                    android:textColor="#C8BCBC"
-                    android:textSize="16sp" />
             </LinearLayout>
             />
         </androidx.cardview.widget.CardView>

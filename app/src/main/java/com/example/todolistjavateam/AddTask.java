@@ -27,6 +27,8 @@ public class AddTask extends AppCompatActivity {
         date=findViewById(R.id.editTextDate);
         b1=findViewById(R.id.save_bottun);
         back=findViewById(R.id.backButton);
+        SharedPreferences prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        count = prefs.getInt("task_count", 0);
 
         EdgeToEdge.enable(this);
         back.setOnClickListener(new View.OnClickListener() {
@@ -46,26 +48,27 @@ public class AddTask extends AppCompatActivity {
 //                String taskCategory=category.getSelectedItem().toString();
                 if(taskTitle.isEmpty()){
                     Toast.makeText(AddTask.this,"Please Enter Task Title",Toast.LENGTH_SHORT).show();
-
+                    return;
                 }
-                else {
-                    SharedPreferences prefs=getSharedPreferences("MyPrefs",MODE_PRIVATE);
-                    SharedPreferences.Editor editor=prefs.edit();
-
-                    String task =
+                SharedPreferences prefs=getSharedPreferences("MyPrefs",MODE_PRIVATE);
+                SharedPreferences.Editor editor=prefs.edit();
+                String task =
+                            (count + 1) + " | " +
                             taskTitle+" | "+
-                                    taskDetails+" | "+
-                                    taskDate;
+                            taskDetails+" | "+
+                            taskDate;
 
                     String oldTasks=prefs.getString("tasks","");
                     editor.putString("tasks",oldTasks+task+"\n");
+                    count++;
+                    editor.putInt("task_count", count);
                     editor.apply();
 
                     Toast.makeText(AddTask.this,"Task Saved Successfully",Toast.LENGTH_SHORT).show();
                     finish();
 
 
-                }
+
             }
         });
 

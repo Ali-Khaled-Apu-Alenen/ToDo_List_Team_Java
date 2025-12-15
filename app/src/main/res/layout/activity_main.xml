@@ -54,15 +54,6 @@
                     android:textSize="34sp"
                     android:textStyle="italic" />
 
-                <TextView
-                    android:id="@+id/textView2"
-                    android:layout_width="289dp"
-                    android:layout_height="43dp"
-                    android:layout_marginLeft="10dp"
-                    android:text="Your tasks will appear here"
-                    android:textAlignment="viewStart"
-                    android:textColor="#C8BCBC" />
-
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
