@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     android:backgroundTint="#FFFFFF"
-    tools:context=".add_Task">
+    tools:context=".AddTask">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -49,7 +49,9 @@
                         android:textColor="#FFFFFF"
                         app:icon="@drawable/back"
                         app:iconGravity="textStart"
-                        app:iconPadding="8dp" />
+                        app:iconPadding="8dp"
+                        android:onClick="MainActivity"
+                        />
 
                     <TextView
                         android:id="@+id/textView3"

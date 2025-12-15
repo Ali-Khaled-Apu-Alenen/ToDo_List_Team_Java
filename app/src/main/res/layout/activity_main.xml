@@ -62,6 +62,8 @@
                     android:text="Your tasks will appear here"
                     android:textAlignment="viewStart"
                     android:textColor="#C8BCBC" />
+
+
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
