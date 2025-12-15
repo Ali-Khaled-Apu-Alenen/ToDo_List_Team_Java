@@ -33,7 +33,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:elevation="100dp"
-                android:orientation="vertical">>
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -50,7 +50,7 @@
                         app:icon="@drawable/back"
                         app:iconGravity="textStart"
                         app:iconPadding="8dp"
-                        android:onClick="MainActivity"
+
                         />
 
                     <TextView
@@ -90,7 +90,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.663"
-            tools:layout_editor_absoluteX="3dp">>
+            tools:layout_editor_absoluteX="3dp">
 
             <ScrollView
                 android:layout_width="match_parent"
@@ -156,11 +156,11 @@
                         android:paddingLeft="10dp"
                         android:text="Category" />
 
-                    <Spinner
-                        android:id="@+id/spinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:listitem="Personal" />
+<!--                    <Spinner-->
+<!--                        android:id="@+id/spinner"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        tools:listitem="Personal" />-->
 
                     <TextView
                         android:id="@+id/textView12"
