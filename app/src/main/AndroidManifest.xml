@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TodoListJavaTeam">
         <activity
+            android:name=".add_Task"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
