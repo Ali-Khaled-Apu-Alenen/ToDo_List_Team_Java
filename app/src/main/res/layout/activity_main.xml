@@ -105,7 +105,9 @@
                     android:gravity="center"
                     android:text="+ Add Your First Task"
                     android:textSize="16sp"
-                    app:cornerRadius="20dp" />
+                    app:cornerRadius="20dp"
+                    android:onClick="addTask"
+                    />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
