@@ -91,7 +91,7 @@ public class MyAdapter extends RecyclerView.Adapter<MyViewHolder> {
 
                 saveTaskCompletionState(currentItem.getTaskId(), isChecked);
 
-                // إضافة الاستدعاء الجديد هنا لتحديث العداد في MainActivity
+
                 if (deleteListener != null) {
                     deleteListener.onTaskStatusChanged(isChecked);
                 }
@@ -131,7 +131,7 @@ public class MyAdapter extends RecyclerView.Adapter<MyViewHolder> {
 
     public interface TaskDeleteListener {
         void onDeleteTask(String taskId, int position);
-        // إضافة دالة جديدة لتحديث حالة المهام المتبقية
+
         void onTaskStatusChanged(boolean isCompleted);
     }
 }

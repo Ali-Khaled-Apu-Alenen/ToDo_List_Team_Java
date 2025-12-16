@@ -10,6 +10,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,8 +35,10 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_NO
+        );
         setContentView(R.layout.activity_main);
-
         recyclerView = findViewById(R.id.recyclerView);
         emptyStateLayout = findViewById(R.id.empty_state_layout);
         addButton = findViewById(R.id.Add_button);
@@ -146,12 +149,10 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
             emptyStateLayout.setVisibility(View.VISIBLE);
         }
 
-        // تحديث العداد يدوياً إذا كانت المهمة المحذوفة غير مكتملة
         if (!wasCompleted) {
             int currentRemaining = Integer.parseInt(tasksRemainingTextView.getText().toString().split(" ")[0]);
             updateRemainingTasksCount(currentRemaining - 1);
         }
-        // أو يمكنك استدعاء loadTasks() هنا أيضاً (لكن الطريقة اليدوية أسرع)
     }
 
     @Override
@@ -160,7 +161,6 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
         int currentRemaining = Integer.parseInt(tasksRemainingTextView.getText().toString().split(" ")[0]);
 
         if (isCompleted) {
-            // المهمة أصبحت مكتملة، نقص العداد
             updateRemainingTasksCount(currentRemaining - 1);
         } else {
             // المهمة أصبحت غير مكتملة، زيادة العداد
