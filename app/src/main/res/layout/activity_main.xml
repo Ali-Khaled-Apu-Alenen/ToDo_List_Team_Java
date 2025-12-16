@@ -11,15 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#F4F4F4"
-        android:padding="10dp"
-        android:paddingStart="10dp"
-        android:paddingLeft="10dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="10dp"
-        android:paddingRight="10dp"
-        android:paddingBottom="10dp"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="-26dp">
+        android:padding="10dp">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardView"
@@ -54,62 +46,94 @@
                     android:textSize="34sp"
                     android:textStyle="italic" />
 
-
+                <TextView
+                    android:id="@+id/tasks_remaining_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="0 tasks remaining"
+                    android:textColor="#CCCCCC"
+                    android:textSize="18sp"
+                    android:textStyle="normal" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/n"
             android:layout_width="match_parent"
-            android:layout_height="500dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="24dp"
             android:elevation="10dp"
             app:cardCornerRadius="10dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.663"
-            tools:layout_editor_absoluteX="3dp">
+            app:layout_constraintTop_toBottomOf="@id/cardView"
+            tools:layout_editor_absoluteX="3dp" >
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycleView"
+            <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent">
 
-            <LinearLayout
-                android:id="@+id/no_task_layout"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:paddingTop="30dp"
-                android:visibility="gone">
-
-                <TextView
-                    android:id="@+id/textView4"
+                <LinearLayout
+                    android:id="@+id/empty_state_layout"
                     android:layout_width="match_parent"
-                    android:layout_height="143dp"
-                    android:text="No tasks yet"
-                    android:textAlignment="center"
-                    android:textSize="48sp" />
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_centerInParent="true"
+                    android:paddingTop="30dp"
+                    android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/textView5"
+                    <TextView
+                        android:id="@+id/textView4"
+                        android:layout_width="match_parent"
+                        android:layout_height="143dp"
+                        android:text="No tasks yet"
+                        android:textAlignment="center"
+                        android:textSize="48sp" />
+
+                    <TextView
+                        android:id="@+id/textView5"
+                        android:layout_width="match_parent"
+                        android:layout_height="137dp"
+                        android:text="Start by adding your first task and stay organized throughout your day"
+                        android:textAlignment="center" />
+
+                    <Button
+                        android:id="@+id/Add_button_empty_state"
+                        android:layout_width="239dp"
+                        android:layout_height="65dp"
+                        android:layout_gravity="center"
+                        android:backgroundTint="#4f39f6"
+                        android:gravity="center"
+                        android:text="+ Add Your First Task"
+                        android:textSize="16sp"
+                        app:cornerRadius="20dp"
+                        />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
                     android:layout_width="match_parent"
-                    android:layout_height="137dp"
-                    android:text="Start by adding your first task and stay organized throughout your day"
-                    android:textAlignment="center" />
+                    android:layout_height="match_parent"
+                    android:layout_above="@id/Add_button"
+                    android:visibility="gone"
+                    tools:listitem="@layout/tasks_layout"/>
 
                 <Button
                     android:id="@+id/Add_button"
-                    android:layout_width="239dp"
-                    android:layout_height="65dp"
-                    android:layout_gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
                     android:backgroundTint="#4f39f6"
                     android:gravity="center"
-
-                    android:text="+ Add Your First Task"
+                    android:text="+ Add New Task"
                     android:textSize="16sp"
-                    app:cornerRadius="20dp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                    app:cornerRadius="20dp"
+                    android:visibility="gone"
+                    />
 
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
