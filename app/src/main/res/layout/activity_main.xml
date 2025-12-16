@@ -59,6 +59,7 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/n"
             android:layout_width="match_parent"
             android:layout_height="500dp"
             android:elevation="10dp"
@@ -66,13 +67,20 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.663"
-            tools:layout_editor_absoluteX="3dp" >
+            tools:layout_editor_absoluteX="3dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycleView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
             <LinearLayout
+                android:id="@+id/no_task_layout"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:paddingTop="30dp">
+                android:paddingTop="30dp"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/textView4"
@@ -96,11 +104,10 @@
                     android:layout_gravity="center"
                     android:backgroundTint="#4f39f6"
                     android:gravity="center"
+
                     android:text="+ Add Your First Task"
                     android:textSize="16sp"
-                    app:cornerRadius="20dp"
-                    android:onClick="addTask"
-                    />
+                    app:cornerRadius="20dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 

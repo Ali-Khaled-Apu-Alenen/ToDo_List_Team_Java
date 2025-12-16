@@ -13,10 +13,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 public class AddTask extends AppCompatActivity {
     EditText title, details, date;
-    Button b1,back;
+    Button b1,periority1,periority2,periority3,back;
     int count;
+    int per=1;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,6 +33,9 @@ public class AddTask extends AppCompatActivity {
         date=findViewById(R.id.editTextDate);
         b1=findViewById(R.id.save_bottun);
         back=findViewById(R.id.backButton);
+        periority1=findViewById(R.id.low_periority_button);
+        periority2=findViewById(R.id.Medium_periority_button);
+        periority3=findViewById(R.id.btnHigh);
         SharedPreferences prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         count = prefs.getInt("task_count", 0);
 
@@ -38,7 +47,24 @@ public class AddTask extends AppCompatActivity {
                 startActivity(i);
             }
         });
-
+        periority1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                per=1;
+            }
+        });
+        periority2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                per=2;
+            }
+        });
+        periority3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                per=3;
+            }
+        });
         b1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -48,26 +74,32 @@ public class AddTask extends AppCompatActivity {
 //                String taskCategory=category.getSelectedItem().toString();
                 if(taskTitle.isEmpty()){
                     Toast.makeText(AddTask.this,"Please Enter Task Title",Toast.LENGTH_SHORT).show();
-                    return;
+
                 }
-                SharedPreferences prefs=getSharedPreferences("MyPrefs",MODE_PRIVATE);
-                SharedPreferences.Editor editor=prefs.edit();
-                String task =
-                            (count + 1) + " | " +
-                            taskTitle+" | "+
-                            taskDetails+" | "+
-                            taskDate;
+               else{
+                    SharedPreferences sharedPreferences =
+                            getSharedPreferences("tasks_prefs", MODE_PRIVATE);
 
-                    String oldTasks=prefs.getString("tasks","");
-                    editor.putString("tasks",oldTasks+task+"\n");
-                    count++;
-                    editor.putInt("task_count", count);
+                    SharedPreferences.Editor editor = sharedPreferences.edit();
+                    Set<String> currentTaskIds = sharedPreferences.getStringSet("task_ids", new HashSet<>());
+                    Set<String> newtaskIds = new HashSet<>(currentTaskIds);
+
+// 3. أنشئ ID فريدًا للمهمة الجديدة (باستخدام الوقت الحالي مثلاً)
+                    String newTaskId = "task_" + System.currentTimeMillis();
+
+// 4. أضف الـ ID الجديد إلى المجموعة
+                    newtaskIds.add(newTaskId);
+
+
+                    editor.putString(newTaskId + "_title", taskTitle);
+                    editor.putInt(newTaskId + "_priority", per);
+                    editor.putString(newTaskId + "_details", taskDetails);
+                    editor.putString(newTaskId+"_date",taskDate);
+                    editor.putStringSet("task_ids", newtaskIds);
                     editor.apply();
-
-                    Toast.makeText(AddTask.this,"Task Saved Successfully",Toast.LENGTH_SHORT).show();
                     finish();
-
-
+// مهم جدًا
+                }
 
             }
         });
