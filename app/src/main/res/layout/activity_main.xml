@@ -80,13 +80,13 @@
                     android:layout_centerInParent="true"
                     android:orientation="vertical"
                     android:paddingTop="30dp"
-                    android:visibility="gone">
+                    android:visibility="visible">
 
                     <ImageView
                         android:id="@+id/imageView"
                         android:layout_width="match_parent"
                         android:layout_height="163dp"
-                        app:srcCompat="@drawable/square" />
+                        app:srcCompat="@drawable/check_square_svgrepo_com" />
 
                     <TextView
                         android:id="@+id/textView4"
@@ -121,7 +121,7 @@
                     android:layout_height="match_parent"
                     android:layout_above="@id/Add_button"
                     android:paddingTop="40dp"
-                    android:visibility="visible"
+                    android:visibility="gone"
                     tools:listitem="@layout/tasks_layout" />
 
                 <Button
