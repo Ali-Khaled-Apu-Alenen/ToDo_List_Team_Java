@@ -64,9 +64,10 @@ public class MyAdapter extends RecyclerView.Adapter<MyViewHolder> {
         holder.title.setText(currentItem.getTask_title());
         holder.details.setText(currentItem.getTask_details());
 
+
+// Inside onBindViewHolder in MyAdapter.java
         String dateText = currentItem.getTask_date().isEmpty() ? "No Due Date" : "Due: " + currentItem.getTask_date();
         holder.date.setText(dateText);
-
 
         boolean completed = currentItem.isCompleted();
         holder.isCompletedCheckBox.setChecked(completed);

@@ -10,6 +10,11 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.app.TimePickerDialog;
+import android.content.Context;
+import android.content.Intent;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -22,6 +27,7 @@ public class AddTask extends AppCompatActivity {
     Button b1, periority1, periority2, periority3, back;
     int per = 1;
     final Calendar myCalendar = Calendar.getInstance();
+    long selectedReminderTime = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +48,6 @@ public class AddTask extends AppCompatActivity {
 
         back.setOnClickListener(v -> finish());
 
-        // 1. تعريف DatePickerDialog
         DatePickerDialog.OnDateSetListener dateSetListener = (view, year, monthOfYear, dayOfMonth) -> {
             myCalendar.set(Calendar.YEAR, year);
             myCalendar.set(Calendar.MONTH, monthOfYear);
@@ -50,12 +55,8 @@ public class AddTask extends AppCompatActivity {
             updateLabel();
         };
 
-        // 2. تفعيل منتقي التاريخ عند الضغط على حقل التاريخ
-        date.setOnClickListener(v -> {
-            new DatePickerDialog(AddTask.this, dateSetListener, myCalendar
-                    .get(Calendar.YEAR), myCalendar.get(Calendar.MONTH),
-                    myCalendar.get(Calendar.DAY_OF_MONTH)).show();
-        });
+        date.setOnClickListener(v -> showDateTimePicker());
+
 
 
         periority1.setOnClickListener(v -> {
@@ -106,14 +107,17 @@ public class AddTask extends AppCompatActivity {
 
                 editor.apply();
                 Toast.makeText(AddTask.this, "Task Saved Successfully", Toast.LENGTH_SHORT).show();
+                if (selectedReminderTime > 0) {
+                    scheduleNotification(selectedReminderTime, taskTitle);
+                }
+
                 finish();
             }
         });
     }
 
-    // دالة لتحديث حقل التاريخ بالتنسيق المطلوب
     private void updateLabel() {
-        String myFormat = "dd/MM/yyyy"; // يمكنك تغيير التنسيق حسب الرغبة (مثلاً: MM/dd/yyyy)
+        String myFormat = "dd/MM/yyyy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
         date.setText(sdf.format(myCalendar.getTime()));
     }
@@ -127,4 +131,70 @@ public class AddTask extends AppCompatActivity {
             button.setAlpha(0.5f);
         }
     }
+    private void showDateTimePicker() {
+        Calendar calendar = Calendar.getInstance();
+
+        // اختيار التاريخ
+        new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
+            calendar.set(Calendar.YEAR, year);
+            calendar.set(Calendar.MONTH, month);
+            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+
+            // اختيار الوقت
+            new TimePickerDialog(this, (view1, hourOfDay, minute) -> {
+                calendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
+                calendar.set(Calendar.MINUTE, minute);
+                calendar.set(Calendar.SECOND, 0);
+
+                // تنسيق التاريخ والوقت
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
+                String formattedDateTime = sdf.format(calendar.getTime());
+
+                // عرض التاريخ والوقت في EditText
+                date.setText(formattedDateTime);
+
+                // حفظ وقت التذكير لاستخدامه عند الضغط على حفظ
+                selectedReminderTime = calendar.getTimeInMillis();
+
+            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), false).show();
+
+        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show();
+    }
+    private void scheduleNotification(long timeInMillis, String title) {
+
+        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+
+        if (alarmManager == null) return;
+
+        Intent intent = new Intent(this, AlarmReceiver.class);
+        intent.putExtra("title", title);
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                this,
+                (int) timeInMillis,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        // Android 12+ requires permission check
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            if (!alarmManager.canScheduleExactAlarms()) {
+                Toast.makeText(this, "Please allow exact alarm permission in settings", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+
+        try {
+            alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    timeInMillis,
+                    pendingIntent
+            );
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Exact alarm permission denied", Toast.LENGTH_LONG).show();
+        }
+    }
+
+
 }

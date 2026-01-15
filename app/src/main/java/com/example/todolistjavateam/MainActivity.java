@@ -6,6 +6,13 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.app.AlarmManager;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.os.Build;
+import android.provider.Settings;
+import android.content.pm.PackageManager;
+
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -65,6 +72,8 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
         addButton.setOnClickListener(v -> addTask());
 
         addButtonEmptyState.setOnClickListener(v -> addTask());
+        checkReminderPermissions();
+
     }
 
     @Override
@@ -147,7 +156,6 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
 
         editor.apply();
 
-        // يجب تحديث العداد قبل إزالة العنصر أو استدعاء loadTasks()
         boolean wasCompleted = taskList.get(position).isCompleted();
 
         taskList.remove(position);
@@ -170,14 +178,69 @@ public class MainActivity extends AppCompatActivity implements MyAdapter.TaskDel
 
     @Override
     public void onTaskStatusChanged(boolean isCompleted) {
-        // يتم استدعاء هذه الدالة عند تغيير حالة CheckBox
         int currentRemaining = Integer.parseInt(tasksRemainingTextView.getText().toString().split(" ")[0]);
 
         if (isCompleted) {
             updateRemainingTasksCount(currentRemaining - 1);
         } else {
-            // المهمة أصبحت غير مكتملة، زيادة العداد
             updateRemainingTasksCount(currentRemaining + 1);
         }
     }
+    private void checkReminderPermissions() {
+
+        boolean notificationsEnabled = true;
+        boolean exactAlarmAllowed = true;
+
+        // Check notification permission (Android 13+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notificationsEnabled = false;
+            }
+        }
+
+        // Check exact alarm permission (Android 12+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (alarmManager != null && !alarmManager.canScheduleExactAlarms()) {
+                exactAlarmAllowed = false;
+            }
+        }
+
+        if (!notificationsEnabled || !exactAlarmAllowed) {
+            showReminderPermissionDialog();
+        }
+    }
+    private void showReminderPermissionDialog() {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Enable Reminder Notifications")
+                .setMessage("To receive task reminders on time, please enable notifications and exact alarm permission.")
+                .setCancelable(false)
+                .setPositiveButton("Go to Settings", (dialog, which) -> openReminderSettings())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+    private void openReminderSettings() {
+
+        // Open notification settings
+        Intent intent;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+        } else {
+            intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(android.net.Uri.parse("package:" + getPackageName()));
+        }
+
+        startActivity(intent);
+
+        // Open exact alarm settings (Android 12+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Intent alarmIntent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+            startActivity(alarmIntent);
+        }
+    }
+
 }

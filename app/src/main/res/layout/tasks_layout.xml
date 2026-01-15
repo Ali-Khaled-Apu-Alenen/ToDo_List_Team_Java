@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
 
-            app:buttonTint="@color/radio_tint" ></CheckBox>  <!-- Use your color selector -->
+            app:buttonTint="@color/radio_tint" ></CheckBox>
 
 
         <View
